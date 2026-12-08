@@ -50,7 +50,7 @@ The pinned checkout and generated files stay local and are excluded from Git. Th
 
 ### 3. Temporarily register the server with Pi
 
-Do this only when you are about to generate a logo:
+For the server to be ready from Pi's first turn, register it just before the task:
 
 ```bash
 mkdir -p output
@@ -59,13 +59,13 @@ pi mcp add vectorcraft -- "$PWD/vectorcraft/run-mcp.sh"
 pi mcp list
 ```
 
-`pi mcp add` adds a user-level entry in `~/.pi/agent/mcp.json`; it does not alter Claude configuration. Run it from the repository root so Pi records the correct absolute launcher path. If Pi is already open, run `/reload`.
+`pi mcp add` adds a user-level entry in `~/.pi/agent/mcp.json`; it does not alter Claude configuration. Run it from the repository root so Pi records the correct absolute launcher path. If Pi is already open, run `/reload`. If you skip this step, `agent-prompt.md` can add the missing entry when shell access is available, then ask you to `/reload` before it continues.
 
 ### 4. Generate the logo, then remove the server
 
 Start Pi in this repository with `pi`. Provide your logo brief and, if useful, the instructions in [`agent-prompt.md`](agent-prompt.md). Exported artwork goes to the local `output/` directory, which is ignored by Git. The container mounts the repository read-only and `output/` as its only writable host directory.
 
-After the logo is generated, exit Pi and remove the user-level entry:
+If the agent prompt added the entry, it removes the registration after exporting; exit Pi to close the active connection. If you registered it manually, exit Pi and remove it yourself:
 
 ```bash
 pi mcp remove vectorcraft
