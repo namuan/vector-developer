@@ -8,6 +8,7 @@ A practical guide to running VectorCraft's headless MCP server in a rootless Pod
 - [`agent-prompt.md`](agent-prompt.md) — reusable, intentionally blank-brief prompt for an LLM agent to create and validate a user-described logo through VectorCraft MCP.
 - [`vectorcraft/build/Containerfile`](vectorcraft/build/Containerfile) — local headless image build recipe.
 - [`vectorcraft/run-mcp.sh`](vectorcraft/run-mcp.sh) — rootless Podman MCP launcher for a client configured to use it.
+- [`LICENSE`](LICENSE) — MIT License.
 
 ## Quick start: Pi Coding Harness + Podman
 
@@ -77,6 +78,6 @@ Confirm `vectorcraft` is absent from the list; other MCP servers may remain conf
 
 The headless setup is validated for the pinned macOS/arm64 baseline; the optional browser GUI is not. See the [deployment reference](vectorcraft-podman-mcp-guide.md) for validation details and the container security boundary. The upstream checkout, Podman image, and generated artwork stay local. No MCP server is currently registered; use the temporary Pi workflow above when needed.
 
-## Release status
+## License and trademark
 
-No license file is included; add one if you intend to grant reuse permissions. The logo's brand name is illustrative and has not been cleared as a trademark.
+This project is licensed under the [MIT License](LICENSE). The logo's brand name is illustrative and has not been cleared as a trademark.
