@@ -1,0 +1,28 @@
+ARG RUST_IMAGE=rust:bookworm
+FROM docker.io/library/${RUST_IMAGE} AS builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    pkg-config build-essential libssl-dev \
+    libfontconfig1-dev libfreetype6-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG VECTORCRAFT_REF
+WORKDIR /src
+COPY upstream/ /src/
+RUN test "$(git rev-parse HEAD)" = "$VECTORCRAFT_REF"
+ENV CARGO_BUILD_JOBS=1 \
+    CARGO_PROFILE_RELEASE_LTO=false \
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
+RUN cargo build --locked --release -p vectorcraft-cli
+
+FROM docker.io/library/debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates libssl3 libfontconfig1 libfreetype6 \
+    fonts-dejavu-core fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /src/target/release/vectorcraft-cli /usr/local/bin/vectorcraft-cli
+ENV HOME=/tmp
+WORKDIR /workspace
+USER 1000:1000
+ENTRYPOINT ["/usr/local/bin/vectorcraft-cli"]
+CMD ["mcp", "--headless"]
